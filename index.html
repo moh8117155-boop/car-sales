@@ -40,7 +40,8 @@
       margin: 0;
       padding: 0;
       font-family: 'Tajawal', sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -49,6 +50,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-bottom: 70px;
     }
 
     .page-view { display: none; }
@@ -57,58 +59,56 @@
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: white;
-      padding: 15px 20px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
-    .brand h1 { font-size: 1.3rem; font-weight: 800; color: white; }
+    .brand h1 { font-size: 1.1rem; font-weight: 800; color: white; }
 
     .theme-toggle-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
       color: white;
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 20px;
       cursor: pointer;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
+      gap: 5px;
+      font-size: 0.8rem;
     }
-
-    .theme-toggle-btn:hover { background: rgba(255, 255, 255, 0.25); }
 
     .hero {
-      background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&auto=format&fit=crop') center/cover;
+      background: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.88)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop') center/cover;
       color: white;
       text-align: center;
-      padding: 35px 15px;
-      margin-bottom: 20px;
+      padding: 24px 15px;
+      margin-bottom: 15px;
     }
 
-    .hero h2 { font-size: 1.6rem; margin-bottom: 8px; font-weight: 800; }
-    .hero p { font-size: 0.95rem; color: #cbd5e1; }
+    .hero h2 { font-size: 1.3rem; margin-bottom: 6px; font-weight: 800; }
+    .hero p { font-size: 0.85rem; color: #cbd5e1; }
 
     .filter-container {
       max-width: 1300px;
-      margin: 0 auto 20px;
+      margin: 0 auto 15px;
       padding: 0 15px;
       width: 100%;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 20px;
+      padding: 10px 16px;
       border: 2px solid var(--border-color);
       border-radius: 50px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       outline: none;
       background: var(--input-bg);
       color: var(--text-main);
@@ -118,23 +118,26 @@
 
     .nav-tabs {
       display: flex;
-      justify-content: flex-start;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       padding: 0 15px;
       overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
     }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       background-color: var(--card-bg);
-      border: 2px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       color: var(--text-main);
-      padding: 10px 18px;
-      font-size: 0.9rem;
+      padding: 8px 16px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       border-radius: 50px;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tab-btn.active {
@@ -146,15 +149,14 @@
     .container {
       max-width: 1300px;
       margin: 0 auto;
-      padding: 0 15px 50px;
-      flex-grow: 1;
+      padding: 0 15px;
       width: 100%;
     }
 
     .section { display: none; }
     .section.active { display: block; }
 
-    .stats-bar { margin-bottom: 15px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; }
+    .stats-bar { margin-bottom: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
 
     .cars-grid {
       display: grid;
@@ -162,15 +164,15 @@
       gap: 15px;
     }
 
-    @media (min-width: 640px) { .cars-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-    @media (min-width: 1024px) { .cars-grid { grid-template-columns: repeat(3, 1fr); gap: 25px; } }
+    @media (min-width: 640px) { .cars-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+    @media (min-width: 1024px) { .cars-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
     @media (min-width: 1280px) { .cars-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .car-card {
       background: var(--card-bg);
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       display: flex;
       flex-direction: column;
       position: relative;
@@ -179,88 +181,119 @@
 
     .badge {
       position: absolute;
-      top: 12px; right: 12px;
-      padding: 5px 12px;
+      top: 10px; right: 10px;
+      padding: 4px 10px;
       border-radius: 20px;
       color: white;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
     }
 
     .badge-new { background-color: var(--new-badge); }
     .badge-used { background-color: var(--used-badge); }
 
-    .car-image { width: 100%; height: 180px; object-fit: cover; background-color: var(--border-color); }
-    .car-details { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
-    .car-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
-    .car-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+    .car-image { width: 100%; height: 170px; object-fit: cover; background-color: var(--border-color); }
+    .car-details { padding: 14px; display: flex; flex-direction: column; flex-grow: 1; }
+    .car-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .car-info { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; }
 
     .car-price-box {
       margin-top: auto;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: var(--bg-main);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .car-price { font-weight: 800; color: var(--accent); font-size: 1.05rem; }
+    .car-installment { font-size: 0.75rem; color: var(--success); font-weight: 700; }
+
+    .btn-buy {
+      width: 100%;
       padding: 10px;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-buy:active { opacity: 0.85; }
+
+    .admin-dashboard { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+    .admin-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
     }
 
-    .car-price { font-weight: 800; color: var(--accent); font-size: 1.15rem; }
-    .car-installment { font-size: 0.8rem; color: var(--success); font-weight: 700; }
+    .stat-card h4 { color: var(--text-muted); font-size: 0.75rem; margin-bottom: 4px; }
+    .stat-card p { font-size: 1.1rem; font-weight: 800; color: var(--accent); }
 
-    .card-actions { display: flex; gap: 8px; }
-    .btn-buy { flex: 1; padding: 10px; background-color: var(--accent); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-buy:hover { opacity: 0.9; }
+    .admin-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
+    .btn-add { background-color: var(--success); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-back { background-color: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
 
-    .admin-dashboard { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 30px; }
-
-    .stat-card {
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    .stat-card h4 { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; }
-    .stat-card p { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
-
-    .admin-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
-    .btn-add { background-color: var(--success); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .btn-back { background-color: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-
-    .table-container { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color); overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
-    th, td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); color: var(--text-main); }
+    .table-container { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border-color); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.82rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); color: var(--text-main); white-space: nowrap; }
     th { background: var(--bg-main); font-weight: 700; }
 
-    .btn-delete { background: var(--danger); color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .btn-delete { background: var(--danger); color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.75rem; }
 
-    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); z-index: 2000; align-items: center; justify-content: center; padding: 15px; }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); z-index: 2000; align-items: flex-end; justify-content: center; }
+    
+    @media (min-width: 640px) { .modal { align-items: center; padding: 15px; } }
+
     .modal.active { display: flex; }
-    .modal-content { background: var(--card-bg); color: var(--text-main); padding: 25px; border-radius: 16px; width: 100%; max-width: 500px; position: relative; border: 1px solid var(--border-color); }
-    .close-modal { position: absolute; left: 15px; top: 15px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    .modal-content {
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 20px;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+      border: 1px solid var(--border-color);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
 
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.88rem; }
-    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--input-bg); color: var(--text-main); }
+    @media (min-width: 640px) { .modal-content { border-radius: 16px; } }
 
-    .btn-whatsapp { background-color: #25d366; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 10px; }
+    .close-modal { position: absolute; left: 15px; top: 15px; font-size: 1.4rem; cursor: pointer; color: var(--text-muted); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.82rem; }
+    .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--input-bg); color: var(--text-main); font-size: 0.9rem; }
+
+    .btn-whatsapp { background-color: #25d366; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 700; width: 100%; cursor: pointer; margin-top: 8px; font-size: 0.9rem; }
 
     .admin-side-btn {
       position: fixed;
-      bottom: 20px; left: 20px;
-      width: 50px; height: 50px;
+      bottom: 15px; left: 15px;
+      width: 44px; height: 44px;
       background-color: var(--danger);
       color: white;
       border: none;
       border-radius: 50%;
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
       cursor: pointer;
       z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
     }
   </style>
 </head>
@@ -269,7 +302,7 @@
   <div id="main-page" class="page-view active-page">
     <header>
       <div class="brand">
-        <h1>معرض السيارات الذكي v8</h1>
+        <h1>معرض السيارات الذكي</h1>
       </div>
       <button class="theme-toggle-btn" onclick="toggleTheme()">
         <span id="theme-icon">🌙</span> <span id="theme-text">الوضع المظلم</span>
@@ -278,7 +311,7 @@
 
     <div class="hero">
       <h2>أفضل واجهة لشراء وتقسيط السيارات</h2>
-      <p>اختر سيارتك وحدد موعد زيارتك للمعرض بسهولة</p>
+      <p>اختر سيارتك وحدد موعد زيارتك بسهولة</p>
     </div>
 
     <div class="filter-container">
@@ -286,8 +319,8 @@
     </div>
 
     <div class="nav-tabs">
-      <button class="tab-btn active" onclick="switchCategory('new', this)">🚗 سيارات جديدة (<span id="count-new-tab">0</span>)</button>
-      <button class="tab-btn" onclick="switchCategory('used', this)">🚙 سيارات مستعملة (<span id="count-used-tab">0</span>)</button>
+      <button class="tab-btn active" onclick="switchCategory('new', this)">🚗 جديدة (<span id="count-new-tab">0</span>)</button>
+      <button class="tab-btn" onclick="switchCategory('used', this)">🚙 مستعملة (<span id="count-used-tab">0</span>)</button>
     </div>
 
     <div class="container">
@@ -310,9 +343,9 @@
   <div id="admin-page" class="page-view">
     <header>
       <div class="brand">
-        <h1>لوحة الإدارة والتحكم بالمخزون</h1>
+        <h1>لوحة التحكم</h1>
       </div>
-      <button class="btn-back" onclick="showPage('main-page')">⬅️ العودة للمعرض</button>
+      <button class="btn-back" onclick="showPage('main-page')">⬅️ العودة</button>
     </header>
 
     <div class="admin-dashboard">
@@ -330,14 +363,14 @@
           <p id="stat-used">0</p>
         </div>
         <div class="stat-card">
-          <h4>إجمالي قيمة المخزون</h4>
-          <p id="stat-value">0 ريال</p>
+          <h4>قيمة المخزون</h4>
+          <p id="stat-value" style="font-size: 0.95rem;">0 ريال</p>
         </div>
       </div>
 
       <div class="admin-actions">
-        <h3>قائمة المخزون</h3>
-        <button class="btn-add" onclick="openAddCarModal()">➕ إضافة سيارة جديدة</button>
+        <h3 style="font-size: 1rem;">المخزون</h3>
+        <button class="btn-add" onclick="openAddCarModal()">➕ إضافة سيارة</button>
       </div>
 
       <div class="table-container">
@@ -348,7 +381,7 @@
               <th>الاسم</th>
               <th>الحالة</th>
               <th>الموديل</th>
-              <th>السعر (ريال)</th>
+              <th>السعر</th>
               <th>الإجراءات</th>
             </tr>
           </thead>
@@ -361,8 +394,8 @@
   <div id="buy-modal" class="modal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('buy-modal')">&times;</span>
-      <h3 style="margin-bottom: 5px;">طلب شراء وحجز موعد زيارة</h3>
-      <p id="buy-car-title" style="color: var(--accent); font-weight: 700; margin-bottom: 15px;"></p>
+      <h3 style="margin-bottom: 4px; font-size: 1.1rem;">طلب شراء / حجز موعد</h3>
+      <p id="buy-car-title" style="color: var(--accent); font-weight: 700; margin-bottom: 12px; font-size: 0.85rem;"></p>
 
       <form onsubmit="submitPurchaseOrder(event)">
         <div class="form-group">
@@ -374,22 +407,22 @@
         </div>
         <div class="form-group">
           <label>الاسم بالكامل:</label>
-          <input type="text" id="order-name" required placeholder="أدخل اسمك الكريم">
+          <input type="text" id="order-name" required placeholder="أدخل اسمك">
         </div>
         <div class="form-group">
           <label>رقم الجوال:</label>
           <input type="tel" id="order-phone" required placeholder="05xxxxxxxx">
         </div>
         <div class="form-group">
-          <label>تاريخ القدوم للمعرض:</label>
+          <label>تاريخ الزيارة:</label>
           <input type="date" id="order-date" required>
         </div>
         <div class="form-group">
-          <label>وقت القدوم المتوقع:</label>
+          <label>وقت الزيارة:</label>
           <input type="time" id="order-time" required>
         </div>
         <button type="submit" class="btn-whatsapp">
-          📲 إرسال تفاصيل الحجز عبر الواتساب
+          📲 إرسال الحجز عبر الواتساب
         </button>
       </form>
     </div>
@@ -398,12 +431,12 @@
   <div id="add-modal" class="modal">
     <div class="modal-content">
       <span class="close-modal" onclick="closeModal('add-modal')">&times;</span>
-      <h3 style="margin-bottom: 15px;">إضافة سيارة جديدة للمخزون</h3>
+      <h3 style="margin-bottom: 12px; font-size: 1.1rem;">إضافة سيارة جديدة</h3>
 
       <form onsubmit="addNewCar(event)">
         <div class="form-group">
           <label>اسم السيارة:</label>
-          <input type="text" id="add-name" required placeholder="مثال: تويوتا كامري">
+          <input type="text" id="add-name" required placeholder="تويوتا كامري">
         </div>
         <div class="form-group">
           <label>الحالة:</label>
@@ -414,7 +447,7 @@
         </div>
         <div class="form-group">
           <label>الموديل:</label>
-          <input type="text" id="add-model" required placeholder="مثال: 2026">
+          <input type="text" id="add-model" required placeholder="2026">
         </div>
         <div class="form-group">
           <label>السعر (ريال):</label>
@@ -424,7 +457,7 @@
           <label>رابط الصورة:</label>
           <input type="url" id="add-image" required value="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500&auto=format&fit=crop">
         </div>
-        <button type="submit" class="btn-add" style="width: 100%; padding: 12px; margin-top: 10px;">حفظ وإضافة للمخزون</button>
+        <button type="submit" class="btn-add" style="width: 100%; padding: 11px; margin-top: 8px;">حفظ في المخزون</button>
       </form>
     </div>
   </div>
@@ -432,7 +465,7 @@
   <script>
     const SECRET_CODE = "1234";
     const SHOWROOM_WHATSAPP = "966500000000";
-    const DB_KEY = "cars_data_v8"; // تغيير المفتاح لإلغاء البيانات القديمة فوراً
+    const DB_KEY = "cars_data_mobile_v1";
     let selectedCarForPurchase = null;
 
     function generateLargeInventory() {
@@ -450,7 +483,7 @@
 
       let list = [];
 
-      for (let i = 1; i <= 104; i++) {
+      for (let i = 1; i <= 100; i++) {
         list.push({
           id: 'N' + i,
           condition: 'new',
@@ -461,7 +494,7 @@
         });
       }
 
-      for (let i = 1; i <= 52; i++) {
+      for (let i = 1; i <= 50; i++) {
         list.push({
           id: 'U' + i,
           condition: 'used',
@@ -505,16 +538,17 @@
 
     function updateThemeUI(isDark) {
       document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
-      document.getElementById('theme-text').textContent = isDark ? 'الوضع النهار' : 'الوضع المظلم';
+      document.getElementById('theme-text').textContent = isDark ? 'النهار' : 'المظلم';
     }
 
     function showPage(pageId) {
       document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
       document.getElementById(pageId).classList.add('active-page');
+      window.scrollTo(0, 0);
     }
 
     function loginAdmin() {
-      const code = prompt("أدخل كود لوحة الإدارة والتحكم:");
+      const code = prompt("كود الإدارة:");
       if (code === SECRET_CODE) {
         renderAdminDashboard();
         showPage('admin-page');
@@ -531,8 +565,8 @@
       document.getElementById('count-new-tab').textContent = newCars.length;
       document.getElementById('count-used-tab').textContent = usedCars.length;
 
-      document.getElementById('new-stats').textContent = `عرض ${newCars.length} سيارة جديدة متوفرة`;
-      document.getElementById('used-stats').textContent = `عرض ${usedCars.length} سيارة مستعملة متوفرة`;
+      document.getElementById('new-stats').textContent = `عرض ${newCars.length} سيارة جديدة`;
+      document.getElementById('used-stats').textContent = `عرض ${usedCars.length} سيارة مستعملة`;
 
       document.getElementById('new-cars-list').innerHTML = newCars.map(c => createCarCard(c)).join('');
       document.getElementById('used-cars-list').innerHTML = usedCars.map(c => createCarCard(c)).join('');
@@ -544,17 +578,15 @@
       return `
         <div class="car-card">
           <span class="badge ${isNew ? 'badge-new' : 'badge-used'}">${isNew ? 'جديد' : 'مستعمل'}</span>
-          <img class="car-image" src="${car.image}" alt="${car.name}" onerror="this.src='https://via.placeholder.com/300x180?text=صورة+السيارة'">
+          <img class="car-image" src="${car.image}" alt="${car.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/300x170?text=صورة+السيارة'">
           <div class="car-details">
             <h3 class="car-title">${car.name}</h3>
             <p class="car-info">الموديل: ${car.model}</p>
             <div class="car-price-box">
               <div class="car-price">${car.priceNum.toLocaleString()} ريال</div>
-              <div class="car-installment">تقسيط: ${monthly.toLocaleString()} ريال / شهر</div>
+              <div class="car-installment">تقسيط: ${monthly.toLocaleString()} / شهر</div>
             </div>
-            <div class="card-actions">
-              <button class="btn-buy" onclick="openBuyModal('${car.name}', ${car.priceNum})">طلب شراء / حجز موعد</button>
-            </div>
+            <button class="btn-buy" onclick="openBuyModal('${car.name}', ${car.priceNum})">طلب شراء / حجز موعد</button>
           </div>
         </div>
       `;
@@ -587,7 +619,7 @@
     }
 
     function deleteCar(id) {
-      if (confirm('هل أنت تأكد من حذف هذه السيارة من المخزون؟')) {
+      if (confirm('تأكيد الحذف من المخزون؟')) {
         let cars = getAllCars();
         cars = cars.filter(c => c.id !== id);
         saveAllCars(cars);
