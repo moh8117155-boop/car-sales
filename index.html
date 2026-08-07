@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نظام إدارة وتأجير السيارات</title>
+  <title>🚗 نظام إدارة وتأجير السيارات</title>
+  
+  <!-- أيقونة السيارة لشريط المتصفح العلوي (Favicon) بدلاً من الكرة الأرضية -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+
   <style>
     * {
       box-sizing: border-box;
@@ -22,6 +26,14 @@
       color: white;
       padding: 20px;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
     }
 
     .nav-tabs {
@@ -30,6 +42,7 @@
       background-color: #34495e;
       gap: 10px;
       padding: 10px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -47,6 +60,14 @@
       background-color: #3498db;
     }
 
+    .tab-btn.terminal-btn {
+      background-color: #27ae60;
+    }
+
+    .tab-btn.terminal-btn.active, .tab-btn.terminal-btn:hover {
+      background-color: #219150;
+    }
+
     .container {
       max-width: 1200px;
       margin: 20px auto;
@@ -61,53 +82,75 @@
       display: block;
     }
 
-    /* نموذج لوحة التحكم (المدير) */
-    .admin-form {
-      background: white;
-      padding: 20px;
+    /* تصميم واجهة الترمنال (Terminal) */
+    .terminal-container {
+      background-color: #1e1e1e;
+      color: #00ff66;
+      font-family: 'Courier New', Courier, monospace;
       border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      margin-bottom: 30px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      overflow: hidden;
+      direction: ltr; /* اتجاه الاتصال الإنجليزي المناسب للترمنال */
+      text-align: left;
+      margin: 20px auto;
+      max-width: 900px;
     }
 
-    .admin-form h2 {
-      margin-bottom: 15px;
-      color: #2c3e50;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
+    .terminal-header {
+      background-color: #323232;
       padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .btn-submit {
-      width: 100%;
-      padding: 12px;
-      background-color: #2ecc71;
-      color: white;
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-red { background-color: #ff5f56; }
+    .dot-yellow { background-color: #ffbd2e; }
+    .dot-green { background-color: #27c93f; }
+
+    .terminal-title {
+      color: #aaa;
+      font-size: 0.85rem;
+      margin-left: 10px;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .terminal-output {
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .terminal-input-line {
+      display: flex;
+      align-items: center;
+    }
+
+    .prompt {
+      color: #00bfff;
+      margin-right: 8px;
+    }
+
+    .terminal-input {
+      background: transparent;
       border: none;
-      border-radius: 5px;
+      color: #00ff66;
+      font-family: 'Courier New', Courier, monospace;
       font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .btn-submit:hover {
-      background-color: #27ae60;
+      flex-grow: 1;
+      outline: none;
     }
 
     /* شبكة عرض السيارات */
@@ -174,50 +217,59 @@
       font-weight: bold;
     }
 
-    .btn-order {
-      background-color: #3498db;
-      color: white;
+    .btn-order { background-color: #3498db; color: white; }
+    .btn-order:hover { background-color: #2980b9; }
+    .btn-delete { background-color: #e74c3c; color: white; margin-top: 5px; }
+    .btn-delete:hover { background-color: #c0392b; }
+
+    /* نموذج المدير التقليدي */
+    .admin-form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .btn-order:hover {
-      background-color: #2980b9;
-    }
-
-    .btn-delete {
-      background-color: #e74c3c;
-      color: white;
-      margin-top: 5px;
-    }
-
-    .btn-delete:hover {
-      background-color: #c0392b;
-    }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+    .form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    .btn-submit { width: 100%; padding: 12px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; }
+    .btn-submit:hover { background-color: #27ae60; }
   </style>
 </head>
 <body>
 
   <header>
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="white">
+      <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"/>
+      <circle cx="7.5" cy="14.5" r="1.5"/>
+      <circle cx="16.5" cy="14.5" r="1.5"/>
+    </svg>
     <h1>نظام إدارة وتأجير السيارات المتكامل</h1>
   </header>
 
-  <!-- شريط التنقل بين لوحة المدير وعرض المستخدمين -->
   <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('user-view')">عرض السيارات (العملاء)</button>
-    <button class="tab-btn" onclick="switchTab('admin-view')">لوحة التحكم (المدير)</button>
+    <button class="tab-btn active" onclick="switchTab('user-view', this)">عرض السيارات (العملاء)</button>
+    <button class="tab-btn" onclick="switchTab('admin-view', this)">لوحة التحكم (المدير)</button>
+    <button class="tab-btn terminal-btn" onclick="switchTab('terminal-view', this)">>_ الترمنال (Terminal)</button>
   </nav>
 
   <div class="container">
 
-    <!-- قسم العرض الخاص بالعملاء/السائقين -->
+    <!-- قسم العملاء -->
     <section id="user-view" class="section active">
       <h2 style="margin-bottom: 20px; text-align: center;">السيارات المتاحة للطلب</h2>
       <div id="user-cars-list" class="cars-grid"></div>
     </section>
 
-    <!-- قسم التحكم الخاص بالمدير -->
+    <!-- قسم لوحة تحكم المدير -->
     <section id="admin-view" class="section">
       <div class="admin-form">
-        <h2>إضافة سيارة جديدة (خاص بالمدير)</h2>
+        <h2 style="margin-bottom: 15px; color: #2c3e50;">إضافة سيارة جديدة</h2>
         <form id="add-car-form" onsubmit="handleAddCar(event)">
           <div class="form-group">
             <label>اسم السيارة:</label>
@@ -236,10 +288,10 @@
             <input type="text" id="car-price" required placeholder="مثال: 200 ريال/يوم">
           </div>
           <div class="form-group">
-            <label>رابط صورة السيارة (Image URL):</label>
+            <label>رابط الصورة:</label>
             <input type="url" id="car-image" required placeholder="https://images.unsplash.com/...">
           </div>
-          <button type="submit" class="btn-submit">إضافة السيارة فوراً</button>
+          <button type="submit" class="btn-submit">إضافة السيارة</button>
         </form>
       </div>
 
@@ -247,70 +299,40 @@
       <div id="admin-cars-list" class="cars-grid"></div>
     </section>
 
+    <!-- قسم الترمنال Terminal -->
+    <section id="terminal-view" class="section">
+      <div class="terminal-container">
+        <div class="terminal-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span class="terminal-title">admin@car-system: ~ (CLI Console)</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="terminal-output" id="terminal-output">
+System Initialized...
+Car Management CLI v1.0.0
+Type 'help' to see available commands.
+          </div>
+          <div class="terminal-input-line">
+            <span class="prompt">admin@system:~$</span>
+            <input type="text" id="terminal-input" class="terminal-input" autofocus onkeydown="handleTerminalCommand(event)">
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script>
-    // -------------------------------------------------------------
-    // 1. مصفوفة الـ 50 سيارة الأولى بصور حقيقية ومباشرة من Unsplash
-    // -------------------------------------------------------------
     const initialCars = [
       { id: 1, name: "تويوتا كامري", model: "2023", type: "سيدان", price: "150 ريال/يوم", image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500&auto=format&fit=crop" },
       { id: 2, name: "هيونداي سوناتا", model: "2022", type: "سيدان", price: "140 ريال/يوم", image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500&auto=format&fit=crop" },
       { id: 3, name: "فورد موستانج", model: "2021", type: "رياضية", price: "350 ريال/يوم", image: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=500&auto=format&fit=crop" },
       { id: 4, name: "بي إم دبليو M4", model: "2023", type: "فاخرة / رياضية", price: "600 ريال/يوم", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500&auto=format&fit=crop" },
-      { id: 5, name: "مرسيدس C-Class", model: "2022", type: "فاخرة", price: "500 ريال/يوم", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500&auto=format&fit=crop" },
-      { id: 6, name: "أودي A6", model: "2023", type: "فاخرة", price: "480 ريال/يوم", image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=500&auto=format&fit=crop" },
-      { id: 7, name: "نيسان باترول", model: "2022", type: "دفع رباعي", price: "550 ريال/يوم", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&auto=format&fit=crop" },
-      { id: 8, name: "تويوتا لاندكروزر", model: "2023", type: "دفع رباعي", price: "650 ريال/يوم", image: "https://images.unsplash.com/photo-1594502184342-2e12f877aa73?w=500&auto=format&fit=crop" },
-      { id: 9, name: "شيفروليه تاهو", model: "2021", type: "عائلية / SUV", price: "450 ريال/يوم", image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop" },
-      { id: 10, name: "بورش 911", model: "2023", type: "رياضية فاخرة", price: "900 ريال/يوم", image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=500&auto=format&fit=crop" },
-      { id: 11, name: "تسلا موديل 3", model: "2023", type: "كهربائية", price: "300 ريال/يوم", image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=500&auto=format&fit=crop" },
-      { id: 12, name: "تسلا موديل S", model: "2022", type: "كهربائية فاخرة", price: "500 ريال/يوم", image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?w=500&auto=format&fit=crop" },
-      { id: 13, name: "دودج تشالنجر", model: "2021", type: "رياضية", price: "380 ريال/يوم", image: "https://images.unsplash.com/photo-1626668893632-6f3a4466d22f?w=500&auto=format&fit=crop" },
-      { id: 14, name: "دودج تشارجر", model: "2022", type: "سيدان رياضية", price: "320 ريال/يوم", image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=500&auto=format&fit=crop" },
-      { id: 15, name: "لكزس ES", model: "2023", type: "فاخرة", price: "420 ريال/يوم", image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format&fit=crop" },
-      { id: 16, name: "لكزس LX570", model: "2021", type: "دفع رباعي فاخر", price: "700 ريال/يوم", image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=500&auto=format&fit=crop" },
-      { id: 17, name: "رينج روفر إيفوك", model: "2022", type: "SUV فاخرة", price: "550 ريال/يوم", image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=500&auto=format&fit=crop" },
-      { id: 18, name: "رينج روفر سبورت", model: "2023", type: "SUV فاخرة", price: "800 ريال/يوم", image: "https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=500&auto=format&fit=crop" },
-      { id: 19, name: "جيب ورانجلر", model: "2021", type: "دفع رباعي", price: "350 ريال/يوم", image: "https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=500&auto=format&fit=crop" },
-      { id: 20, name: "جيب جراند شيروكي", model: "2022", type: "SUV", price: "380 ريال/يوم", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500&auto=format&fit=crop" },
-      { id: 21, name: "هوندا أكورد", model: "2023", type: "سيدان", price: "160 ريال/يوم", image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=500&auto=format&fit=crop" },
-      { id: 22, name: "هوندا سيفيك", model: "2022", type: "سيدان اقتصادية", price: "130 ريال/يوم", image: "https://images.unsplash.com/photo-1605515298946-d062f2e9da53?w=500&auto=format&fit=crop" },
-      { id: 23, name: "تويوتا كورولا", model: "2023", type: "اقتصادية", price: "120 ريال/يوم", image: "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=500&auto=format&fit=crop" },
-      { id: 24, name: "هيونداي إلاينترا", model: "2023", type: "اقتصادية", price: "125 ريال/يوم", image: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=500&auto=format&fit=crop" },
-      { id: 25, name: "هيونداي توسان", model: "2022", type: "SUV صغيرة", price: "200 ريال/يوم", image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=500&auto=format&fit=crop" },
-      { id: 26, name: "كيا اسبورتاج", model: "2023", type: "SUV صغيرة", price: "210 ريال/يوم", image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=500&auto=format&fit=crop" },
-      { id: 27, name: "كيا K5", model: "2022", type: "سيدان", price: "155 ريال/يوم", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&auto=format&fit=crop" },
-      { id: 28, name: "كيا ستينجر", model: "2021", type: "رياضية", price: "320 ريال/يوم", image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format&fit=crop" },
-      { id: 29, name: "مازدا 6", model: "2022", type: "سيدان", price: "150 ريال/يوم", image: "https://images.unsplash.com/photo-1532581140115-3e355d1ed1de?w=500&auto=format&fit=crop" },
-      { id: 30, name: "مازدا CX-5", model: "2023", type: "SUV", price: "220 ريال/يوم", image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=500&auto=format&fit=crop" },
-      { id: 31, name: "نيسان ألتيما", model: "2022", type: "سيدان", price: "145 ريال/يوم", image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=500&auto=format&fit=crop" },
-      { id: 32, name: "نيسان ماكسيما", model: "2021", type: "سيدان فاخرة", price: "230 ريال/يوم", image: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=500&auto=format&fit=crop" },
-      { id: 33, name: "شيفروليه كامارو", model: "2022", type: "رياضية", price: "360 ريال/يوم", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&auto=format&fit=crop" },
-      { id: 34, name: "شيفروليه كورفيت", model: "2023", type: "رياضية خارقة", price: "850 ريال/يوم", image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=500&auto=format&fit=crop" },
-      { id: 35, name: "فورد إكسبلورر", model: "2022", type: "عائلية SUV", price: "330 ريال/يوم", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&auto=format&fit=crop" },
-      { id: 36, name: "فورد F-150", model: "2021", type: "بيك أب", price: "370 ريال/يوم", image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=500&auto=format&fit=crop" },
-      { id: 37, name: "رام 1500", model: "2022", type: "بيك أب ضخم", price: "400 ريال/يوم", image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=500&auto=format&fit=crop" },
-      { id: 38, name: "مرسيدس G-Class", model: "2023", type: "دفع رباعي فاخر", price: "1200 ريال/يوم", image: "https://images.unsplash.com/photo-1520050206274-a1ae44613e6d?w=500&auto=format&fit=crop" },
-      { id: 39, name: "مرسيدس S-Class", model: "2023", type: "فاخرة VIP", price: "1100 ريال/يوم", image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=500&auto=format&fit=crop" },
-      { id: 40, name: "بي إم دبليو X5", model: "2022", type: "SUV فاخرة", price: "600 ريال/يوم", image: "https://images.unsplash.com/photo-1556189250-72ba954cfc2b?w=500&auto=format&fit=crop" },
-      { id: 41, name: "بي إم دبليو 7 Series", model: "2023", type: "فاخرة VIP", price: "1000 ريال/يوم", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500&auto=format&fit=crop" },
-      { id: 42, name: "أودي Q7", model: "2022", type: "SUV عائلية فاخرة", price: "520 ريال/يوم", image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=500&auto=format&fit=crop" },
-      { id: 43, name: "أودي R8", model: "2021", type: "رياضية خارقة", price: "1300 ريال/يوم", image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=500&auto=format&fit=crop" },
-      { id: 44, name: "بورش كايين", model: "2023", type: "SUV رياضية", price: "750 ريال/يوم", image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=500&auto=format&fit=crop" },
-      { id: 45, name: "بورش باناميرا", model: "2022", type: "سيدان رياضية", price: "800 ريال/يوم", image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&auto=format&fit=crop" },
-      { id: 46, name: "لامبورغيني أوروس", model: "2023", type: "SUV خارقة", price: "2000 ريال/يوم", image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=500&auto=format&fit=crop" },
-      { id: 47, name: "رولز رويس كولينان", model: "2022", type: "أفخم SUV", price: "3000 ريال/يوم", image: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?w=500&auto=format&fit=crop" },
-      { id: 48, name: "بينتلي بنتايجا", model: "2023", type: "SUV فاخرة", price: "2200 ريال/يوم", image: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=500&auto=format&fit=crop" },
-      { id: 49, name: "فولفو XC90", model: "2022", type: "SUV أمان عالية", price: "400 ريال/يوم", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=500&auto=format&fit=crop" },
-      { id: 50, name: "ميني كوبر", model: "2023", type: "صغيرة رياضية", price: "220 ريال/يوم", image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=500&auto=format&fit=crop" }
+      { id: 5, name: "مرسيدس C-Class", model: "2022", type: "فاخرة", price: "500 ريال/يوم", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500&auto=format&fit=crop" }
     ];
 
-    // -------------------------------------------------------------
-    // 2. إدارة البيانات والتحديث التلقائي (localStorage + storage Event)
-    // -------------------------------------------------------------
-
-    // تهيئة البيانات أول مرة في حال كانت فارغة
     function initData() {
       if (!localStorage.getItem('cars')) {
         localStorage.setItem('cars', JSON.stringify(initialCars));
@@ -318,31 +340,21 @@
       renderAll();
     }
 
-    // الاستماع لأي تغيير من تبويب/شاشة أخرى والتحديث فوراً عند الجميع
     window.addEventListener('storage', (event) => {
-      if (event.key === 'cars') {
-        renderAll();
-      }
+      if (event.key === 'cars') renderAll();
     });
 
-    // جلب قائمة السيارات الحالية
     function getCars() {
       return JSON.parse(localStorage.getItem('cars')) || [];
     }
 
-    // حفظ السيارات المحدثة إلى localStorage
     function saveCars(cars) {
       localStorage.setItem('cars', JSON.stringify(cars));
       renderAll();
     }
 
-    // -------------------------------------------------------------
-    // 3. إضافة وحذف السيارات (المدير)
-    // -------------------------------------------------------------
-
     function handleAddCar(event) {
       event.preventDefault();
-      
       const newCar = {
         id: Date.now(),
         name: document.getElementById('car-name').value,
@@ -353,11 +365,10 @@
       };
 
       const cars = getCars();
-      cars.unshift(newCar); // إضافة في البداية
+      cars.unshift(newCar);
       saveCars(cars);
-
       document.getElementById('add-car-form').reset();
-      alert('تمت إضافة السيارة بنجاح وستظهر لدى الجميع فوراً!');
+      alert('تمت إضافة السيارة بنجاح!');
     }
 
     function deleteCar(id) {
@@ -367,21 +378,14 @@
       }
     }
 
-    // -------------------------------------------------------------
-    // 4. طباعة العرض في الواجهات المختلفة
-    // -------------------------------------------------------------
-
     function renderAll() {
       renderUserCars();
       renderAdminCars();
     }
 
-    // طباعة شاشة العملاء
     function renderUserCars() {
       const cars = getCars();
-      const container = document.getElementById('user-cars-list');
-      
-      container.innerHTML = cars.map(car => `
+      document.getElementById('user-cars-list').innerHTML = cars.map(car => `
         <div class="car-card">
           <img class="car-image" src="${car.image}" alt="${car.name}" onerror="this.src='https://via.placeholder.com/300x180?text=صورة+غير+متوفرة'">
           <div class="car-details">
@@ -394,12 +398,9 @@
       `).join('');
     }
 
-    // طباعة شاشة التحكم للماك/المدير
     function renderAdminCars() {
       const cars = getCars();
-      const container = document.getElementById('admin-cars-list');
-      
-      container.innerHTML = cars.map(car => `
+      document.getElementById('admin-cars-list').innerHTML = cars.map(car => `
         <div class="car-card">
           <img class="car-image" src="${car.image}" alt="${car.name}" onerror="this.src='https://via.placeholder.com/300x180?text=صورة+غير+متوفرة'">
           <div class="car-details">
@@ -412,16 +413,126 @@
       `).join('');
     }
 
-    // التنقل بين التبويبات
-    function switchTab(tabId) {
+    function switchTab(tabId, btnElement) {
       document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
 
       document.getElementById(tabId).classList.add('active');
-      event.target.classList.add('active');
+      btnElement.classList.add('active');
+
+      if(tabId === 'terminal-view') {
+        document.getElementById('terminal-input').focus();
+      }
     }
 
-    // بدء التشغيل
+    // -------------------------------------------------------------
+    // معالجة أوامر الترمنال (Terminal Logic)
+    // -------------------------------------------------------------
+    function handleTerminalCommand(event) {
+      if (event.key === 'Enter') {
+        const inputField = document.getElementById('terminal-input');
+        const commandText = inputField.value.trim();
+        const outputArea = document.getElementById('terminal-output');
+
+        if (commandText === '') return;
+
+        // طباعة الأمر المدخل
+        outputArea.innerHTML += `\n<span style="color:#00bfff;">admin@system:~$</span> ${commandText}`;
+
+        // تحليل الأمر
+        const args = commandText.split(' ');
+        const mainCommand = args[0].toLowerCase();
+
+        let response = '';
+
+        switch (mainCommand) {
+          case 'help':
+            response = `
+Available commands:
+  list                      - Display all cars
+  add <Name> <Model> <Price> - Add a new car (e.g., add Camry 2024 200)
+  delete <ID>               - Delete a car by ID
+  clear                     - Clear terminal screen
+  count                     - Show total cars count
+  reset                     - Reset database to default
+            `;
+            break;
+
+          case 'list':
+            const cars = getCars();
+            if (cars.length === 0) {
+              response = "No cars found in database.";
+            } else {
+              response = cars.map(c => `[ID: ${c.id}] Name: ${c.name} | Model: ${c.model} | Price: ${c.price}`).join('\n');
+            }
+            break;
+
+          case 'count':
+            response = `Total cars in system: ${getCars().length}`;
+            break;
+
+          case 'add':
+            if (args.length < 4) {
+              response = "Error: Invalid syntax. Usage: add <Name> <Model> <Price>";
+            } else {
+              const name = args[1];
+              const model = args[2];
+              const price = args[3] + " ريال/يوم";
+              const newCar = {
+                id: Date.now(),
+                name: name,
+                model: model,
+                type: "سيدان",
+                price: price,
+                image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=500&auto=format&fit=crop"
+              };
+              const currentCars = getCars();
+              currentCars.unshift(newCar);
+              saveCars(currentCars);
+              response = `Success: Car '${name}' added successfully.`;
+            }
+            break;
+
+          case 'delete':
+            if (args.length < 2) {
+              response = "Error: Please specify Car ID. Usage: delete <ID>";
+            } else {
+              const idToDelete = Number(args[1]);
+              const currentCars = getCars();
+              const filtered = currentCars.filter(c => c.id !== idToDelete);
+              if (filtered.length === currentCars.length) {
+                response = `Error: Car with ID ${idToDelete} not found.`;
+              } else {
+                saveCars(filtered);
+                response = `Success: Car ID ${idToDelete} removed.`;
+              }
+            }
+            break;
+
+          case 'clear':
+            outputArea.innerHTML = "System Initialized...\nType 'help' to see available commands.";
+            inputField.value = '';
+            return;
+
+          case 'reset':
+            saveCars(initialCars);
+            response = "Database reset to initial defaults.";
+            break;
+
+          default:
+            response = `Command not recognized: '${mainCommand}'. Type 'help' for options.`;
+            break;
+        }
+
+        outputArea.innerHTML += `\n${response}`;
+        inputField.value = '';
+
+        // التمرير الأسفل تلقائياً
+        const terminalBody = document.getElementById('terminal-body');
+        terminalBody.scrollTop = terminalBody.scrollHeight;
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', initData);
   </script>
 </body>
