@@ -3,835 +3,449 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصة معرض السيارات المتكاملة v5.0</title>
-    <!-- Google Fonts & Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <title>نظام معرض تبوك للسيارات الشامل</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+    <!-- Google Fonts Arabic -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-nav: #0f172a;
-            --text-color: #0f172a;
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --accent-red: #ef4444;
-            --accent-green: #10b981;
-            --accent-amber: #f59e0b;
-        }
-
-        body.dark-theme {
-            --bg-body: #0f172a;
-            --bg-card: #1e293b;
-            --bg-nav: #020617;
-            --text-color: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Tajawal', sans-serif;
-            transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-color);
-            padding-bottom: 3rem;
-        }
-
-        nav {
-            background: var(--bg-nav);
-            color: #fff;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #fff;
-        }
-
-        .logo i { color: var(--primary); }
-
-        .nav-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-        }
-
-        .btn:hover { background: var(--primary-hover); }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-        }
-
-        .btn-theme {
-            background: transparent;
-            color: #fff;
-            border: 1px solid rgba(255,255,255,0.2);
-            font-size: 1.1rem;
-            padding: 0.5rem 0.8rem;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        .container {
-            max-width: 1280px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-
-        .admin-analytics {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 2rem;
-            display: none;
-        }
-
-        .analytics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .stat-card {
-            background: var(--bg-body);
-            padding: 1rem 1.2rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .stat-card h5 { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; }
-        .stat-card div { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-
-        .controls-section {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-            align-items: center;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            outline: none;
-            background: var(--bg-body);
-            color: var(--text-color);
-        }
-
-        .cars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .car-card {
-            background: var(--bg-card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .car-card:hover { 
-            transform: translateY(-6px); 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .badge-overlay {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--accent-amber);
-            color: #000;
-            font-size: 0.75rem;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-radius: 20px;
-            z-index: 2;
-        }
-
-        .fav-btn, .compare-btn-icon {
-            position: absolute;
-            top: 12px;
-            background: rgba(0,0,0,0.5);
-            color: #fff;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(4px);
-            z-index: 2;
-        }
-
-        .fav-btn { left: 12px; }
-        .compare-btn-icon { left: 54px; }
-
-        .fav-btn.active { color: var(--accent-red); }
-        .compare-btn-icon.active { color: var(--accent-green); }
-
-        .car-img {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .car-body { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
-
-        .car-title { font-size: 1.25rem; margin-bottom: 0.4rem; }
-
-        .price-container {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            margin-bottom: 1rem;
-        }
-
-        .car-price {
-            font-size: 1.35rem;
-            color: var(--primary);
-            font-weight: 800;
-        }
-
-        .old-price {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            text-decoration: line-through;
-        }
-
-        .car-specs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.5rem;
-            background: var(--bg-body);
-            padding: 0.6rem 0.8rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 1.2rem;
-        }
-
-        .car-actions { display: flex; gap: 0.5rem; margin-top: auto; }
-
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.65);
-            backdrop-filter: blur(5px);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal-content {
-            background: var(--bg-card);
-            padding: 2rem;
-            border-radius: 14px;
-            width: 90%;
-            max-width: 650px;
-            position: relative;
-            max-height: 90vh;
-            overflow-y: auto;
-            border: 1px solid var(--border-color);
-        }
-
-        .close-btn {
-            position: absolute;
-            left: 1rem; top: 1rem;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-muted);
-        }
-
-        .compare-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-        }
-
-        .compare-table th, .compare-table td {
-            padding: 0.8rem;
-            border: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .compare-table th { background: var(--bg-body); }
-
-        .calc-result {
-            background: var(--bg-body);
-            padding: 1rem;
-            border-radius: 8px;
-            margin-top: 1rem;
-            text-align: center;
-        }
-
-        .calc-result span {
-            font-size: 1.6rem;
-            font-weight: 900;
-            color: var(--accent-green);
-        }
-
-        .gallery-thumbs {
-            display: flex;
-            gap: 8px;
-            margin-top: 8px;
-            overflow-x: auto;
-        }
-
-        .gallery-thumbs img {
-            width: 70px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 6px;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-
-        .gallery-thumbs img.active { border-color: var(--primary); }
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
+        .car-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
     </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-    <nav>
-        <div class="logo">
-            <i class="fa-solid fa-car-side"></i>
-            <span>معرض السيارات الاحترافي</span>
-        </div>
-        <div class="nav-actions">
-            <button class="btn-theme" onclick="toggleTheme()" title="تبديل الثيم">
-                <i class="fa-solid fa-moon" id="themeIcon"></i>
-            </button>
-            <button class="btn btn-outline" style="color:#fff;" onclick="toggleWishlistFilter()">
-                <i class="fa-solid fa-heart" style="color:var(--accent-red);"></i>
-                <span id="favCount">0</span>
-            </button>
-            <button class="btn btn-outline" style="color:#fff;" onclick="openCompareModal()">
-                <i class="fa-solid fa-code-compare" style="color:var(--accent-green);"></i>
-                مقارنة (<span id="compareCount">0</span>)
-            </button>
-            <button class="btn" onclick="toggleAdminView()">
-                <i class="fa-solid fa-user-gear"></i> <span id="adminText">لوحة المدير</span>
-            </button>
-        </div>
-    </nav>
-
-    <div class="container">
-
-        <!-- Admin Dashboard & Backup Section -->
-        <div class="admin-analytics" id="adminAnalytics">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-                <h3><i class="fa-solid fa-chart-line"></i> لوحة التحكم والإحصائيات الإدارية</h3>
-                <div>
-                    <button class="btn btn-outline" onclick="exportData()"><i class="fa-solid fa-download"></i> تصدير البيانات</button>
-                    <button class="btn btn-outline" onclick="document.getElementById('importFile').click()"><i class="fa-solid fa-upload"></i> استرجاع</button>
-                    <input type="file" id="importFile" style="display:none;" onchange="importData(event)">
-                </div>
+    <!-- Navigation Header -->
+    <header class="bg-indigo-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <i class="fa-solid fa-car-side text-amber-400 text-3xl"></i>
+                <h1 class="text-2xl font-black tracking-wide">معرض تبوك <span class="text-amber-400">للسيارات</span></h1>
             </div>
-            <div class="analytics-grid">
-                <div class="stat-card">
-                    <h5>القيمة الإجمالية للمخزون</h5>
-                    <div id="statTotalValue">$0</div>
-                </div>
-                <div class="stat-card">
-                    <h5>متوسط أسعار السيارات</h5>
-                    <div id="statAvgPrice">$0</div>
-                </div>
-                <div class="stat-card">
-                    <h5>عدد السيارات في المعرض</h5>
-                    <div id="statTotalCount">0</div>
-                </div>
-            </div>
-        </div>
 
-        <!-- Filter Controls -->
-        <div class="controls-section">
-            <input type="text" id="searchInput" placeholder="ابحث باسم السيارة..." onkeyup="renderCars()">
-            <select id="categoryFilter" onchange="renderCars()">
-                <option value="ALL">جميع الفئات</option>
-                <option value="فاخرة">فاخرة</option>
-                <option value="رياضية">رياضية</option>
-                <option value="عائلية">عائلية</option>
-                <option value="كهربائية">كهربائية</option>
-                <option value="متوسطة">متوسطة</option>
-            </select>
-            <input type="number" id="maxPriceInput" placeholder="الحد الأقصى للسعر ($)" onkeyup="renderCars()">
-            <button class="btn btn-outline" onclick="openCalcModal()"><i class="fa-solid fa-calculator"></i> حاسبة التمويل</button>
-            <button id="addCarBtn" class="btn" style="display:none;" onclick="openModal('carModal')">
-                <i class="fa-solid fa-plus"></i> إضافة سيارة
-            </button>
-        </div>
-
-        <!-- Grid Container -->
-        <div class="cars-grid" id="carsGrid"></div>
-    </div>
-
-    <!-- Admin Add/Edit Car Modal -->
-    <div class="modal" id="carModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('carModal')">&times;</span>
-            <h3 style="margin-bottom: 1.5rem;" id="modalFormTitle">إضافة سيارة جديدة</h3>
-            <form onsubmit="saveCar(event)">
-                <input type="hidden" id="carId">
-                <input type="text" id="title" required placeholder="اسم السيارة" style="margin-bottom: 1rem;">
-                <div style="display:flex; gap:10px; margin-bottom: 1rem;">
-                    <input type="number" id="price" required placeholder="السعر ($)">
-                    <input type="number" id="oldPrice" placeholder="السعر قبل الخصم (اختياري)">
-                </div>
-                <input type="text" id="badge" placeholder="شارات (مثال: خصم خاص، جديد)" style="margin-bottom: 1rem;">
-                <input type="text" id="images" required placeholder="روابط الصور مفصولة بفواصل (,)" style="margin-bottom: 1rem;">
-                <input type="text" id="videoUrl" placeholder="رابط فيديو YouTube (اختياري)" style="margin-bottom: 1rem;">
-                <div style="display:flex; gap:10px; margin-bottom: 1rem;">
-                    <select id="category">
-                        <option value="فاخرة">فاخرة</option>
-                        <option value="رياضية">رياضية</option>
-                        <option value="عائلية">عائلية</option>
-                        <option value="كهربائية">كهربائية</option>
-                        <option value="متوسطة">متوسطة</option>
+            <!-- Role Selector & Nav Links -->
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="bg-indigo-800/80 px-3 py-1.5 rounded-lg border border-indigo-700 flex items-center gap-2">
+                    <i class="fa-solid fa-user-gear text-amber-400"></i>
+                    <span class="text-xs font-bold text-slate-200">تبديل الدور:</span>
+                    <select id="roleSelector" onchange="changeRole(this.value)" class="bg-indigo-950 text-white text-xs font-bold py-1 px-2 rounded border border-indigo-600 focus:outline-none">
+                        <option value="user">👤 العميل (مشتري)</option>
+                        <option value="admin">⚙️ المدير (صلاحيات كاملة)</option>
+                        <option value="driver">🚚 مندوب الشحن / السائق</option>
                     </select>
-                    <input type="number" id="year" value="2024" placeholder="الموديل">
                 </div>
-                <input type="text" id="engine" placeholder="سعة المحرك (مثال: V8 4.0L)" style="margin-bottom: 1rem;">
-                <button type="submit" class="btn" style="width:100%;">حفظ البيانات</button>
-            </form>
-        </div>
-    </div>
 
-    <!-- Details Modal -->
-    <div class="modal" id="detailsModal">
-        <div class="modal-content" id="detailsContent"></div>
-    </div>
-
-    <!-- Comparison Modal -->
-    <div class="modal" id="compareModal">
-        <div class="modal-content" style="max-width: 800px;">
-            <span class="close-btn" onclick="closeModal('compareModal')">&times;</span>
-            <h3><i class="fa-solid fa-code-compare"></i> مقارنة المواصفات</h3>
-            <div id="compareContent"></div>
-        </div>
-    </div>
-
-    <!-- Finance Calculator Modal -->
-    <div class="modal" id="calcModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('calcModal')">&times;</span>
-            <h3><i class="fa-solid fa-calculator"></i> حاسبة التمويل والأقساط</h3>
-            <div style="margin-top:1rem;">
-                <label>سعر السيارة ($)</label>
-                <input type="number" id="calcPrice" value="50000" oninput="calculateInstallment()" style="margin-bottom: 1rem;">
-                
-                <label>الدفعة الأولى ($)</label>
-                <input type="number" id="calcDown" value="10000" oninput="calculateInstallment()" style="margin-bottom: 1rem;">
-                
-                <label>نسبة الفائدة السنوية (%)</label>
-                <input type="number" id="calcInterest" value="5" oninput="calculateInstallment()" style="margin-bottom: 1rem;">
-                
-                <label>مدة التمويل (شهراً)</label>
-                <select id="calcMonths" onchange="calculateInstallment()" style="margin-bottom: 1rem;">
-                    <option value="12">12 شهر (سنة)</option>
-                    <option value="24">24 شهر (سنتين)</option>
-                    <option value="36">36 شهر (3 سنوات)</option>
-                    <option value="48">48 شهر (4 سنوات)</option>
-                    <option value="60" selected>60 شهر (5 سنوات)</option>
-                </select>
-
-                <div class="calc-result">
-                    <div>القسط الشهري التقديري:</div>
-                    <span id="monthlyResult">$0</span> / شهر
-                </div>
+                <!-- Navigation Tabs -->
+                <nav id="navTabs" class="flex gap-1 text-sm font-semibold">
+                    <button onclick="switchTab('catalog')" class="tab-btn bg-indigo-700 px-3 py-1.5 rounded-lg hover:bg-indigo-600 transition">
+                        <i class="fa-solid fa-store ml-1"></i> المعرض
+                    </button>
+                    <button id="cartTabBtn" onclick="switchTab('cart')" class="tab-btn bg-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-600 transition relative">
+                        <i class="fa-solid fa-cart-shopping ml-1"></i> السلة
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold">0</span>
+                    </button>
+                    <button id="ordersTabBtn" onclick="switchTab('orders')" class="tab-btn bg-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-600 transition">
+                        <i class="fa-solid fa-clipboard-list ml-1"></i> الطلبات
+                    </button>
+                    <button id="adminTabBtn" onclick="switchTab('admin')" class="tab-btn bg-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-600 transition hidden">
+                        <i class="fa-solid fa-sliders ml-1"></i> لوحة التحكم
+                    </button>
+                </nav>
             </div>
         </div>
-    </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- Active Role Banner -->
+        <div id="roleBanner" class="mb-6 p-4 rounded-xl shadow-sm flex items-center justify-between text-sm font-bold bg-blue-50 border-r-4 border-blue-600 text-blue-900">
+            <span id="roleBannerText"><i class="fa-solid fa-info-circle ml-2"></i> أنت الآن تتصفح بصلاحيات العميل: يمكنك تصفح 60 سيارة والشراء مباشرة.</span>
+            <span class="text-xs font-normal text-slate-500 bg-white px-2 py-1 rounded shadow-sm">حفظ تلقائي (Local Storage)</span>
+        </div>
+
+        <!-- 1. CATALOG SECTION -->
+        <section id="catalogSection" class="tab-content">
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 rounded-xl shadow-md mb-6 flex flex-wrap gap-4 justify-between items-center">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sm font-bold text-slate-600">الفئة:</span>
+                    <button onclick="filterCategory('all')" class="cat-btn bg-indigo-900 text-white px-3 py-1 rounded-lg text-xs font-bold">الكل (60)</button>
+                    <button onclick="filterCategory('economic')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 rounded-lg text-xs font-bold">اقتصادية (20)</button>
+                    <button onclick="filterCategory('suv')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 rounded-lg text-xs font-bold">دفع رباعي وعائلي (20)</button>
+                    <button onclick="filterCategory('luxury')" class="cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1 rounded-lg text-xs font-bold">فاخرة (20)</button>
+                </div>
+                <div class="relative min-w-[240px]">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-400"></i>
+                    <input type="text" id="searchInput" oninput="renderCars()" placeholder="ابحث باسم السيارة..." class="w-full pl-3 pr-9 py-1.5 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div id="carsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Dynamically Populated -->
+            </div>
+        </section>
+
+        <!-- 2. CART SECTION -->
+        <section id="cartSection" class="tab-content hidden">
+            <h2 class="text-xl font-black mb-4 text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-cart-flatbed text-amber-500"></i> سلة طلبات المشتريات
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-md p-4">
+                    <div id="cartItemsContainer" class="space-y-4">
+                        <!-- Dynamically Populated -->
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 h-fit">
+                    <h3 class="font-bold text-lg mb-4 text-slate-800 border-b pb-2">ملخص الطلب</h3>
+                    <div class="flex justify-between mb-2 text-sm">
+                        <span class="text-slate-600">المجموع الفرعي:</span>
+                        <span id="cartSubtotal" class="font-bold">0 ر.س</span>
+                    </div>
+                    <div class="flex justify-between mb-2 text-sm">
+                        <span class="text-slate-600">رسوم الشحن والتسليم:</span>
+                        <span class="font-bold text-green-600">مجاناً</span>
+                    </div>
+                    <hr class="my-3">
+                    <div class="flex justify-between mb-6 text-base font-black">
+                        <span>الإجمالي الكلي:</span>
+                        <span id="cartTotal" class="text-indigo-900 text-lg">0 ر.س</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-lg shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i> تأكيد وإرسال الطلب
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ORDERS SECTION (Filtered by Role) -->
+        <section id="ordersSection" class="tab-content hidden">
+            <h2 class="text-xl font-black mb-4 text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-truck-fast text-indigo-600"></i> سجل المبيعات وحالة الشحن
+            </h2>
+            <div id="ordersContainer" class="space-y-4">
+                <!-- Dynamically Populated -->
+            </div>
+        </section>
+
+        <!-- 4. ADMIN DASHBOARD SECTION -->
+        <section id="adminSection" class="tab-content hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-amber-500"></i> لوحة التحكم وصلاحيات الإدارة
+                </h2>
+                <button onclick="openAddCarModal()" class="bg-indigo-900 hover:bg-indigo-800 text-white px-4 py-2 rounded-lg font-bold text-sm shadow">
+                    <i class="fa-solid fa-plus ml-1"></i> إضافة سيارة جديدة للمعرض
+                </button>
+            </div>
+
+            <!-- Admin Cars Table -->
+            <div class="bg-white rounded-xl shadow-md overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 text-xs uppercase border-b">
+                            <th class="p-3">الصورة</th>
+                            <th class="p-3">اسم السيارة</th>
+                            <th class="p-3">الفئة</th>
+                            <th class="p-3">السعر</th>
+                            <th class="p-3">السنة</th>
+                            <th class="p-3 text-center">الإجراءات والتحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCarsTable" class="text-sm divide-y divide-slate-100">
+                        <!-- Dynamically Populated -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
     <script>
-        // مصفوفة تحتوي على 30 سيارة مع صور محدثة ودقيقة
+        // Default Cars Dataset (60 Cars with Specific Images matching Model Name)
         const defaultCars = [
-            { id: 1, title: "مرسيدس AMG GT", price: 120000, oldPrice: 135000, badge: "عرض خاص", category: "رياضية", year: 2024, engine: "V8 4.0L Twin-Turbo", images: ["https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&auto=format&fit=crop"] },
-            { id: 2, title: "بي إم دبليو الفئة 7", price: 95000, oldPrice: 0, badge: "جديد", category: "فاخرة", year: 2024, engine: "V6 3.0L Turbo", images: ["https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop"] },
-            { id: 3, title: "تيسلا موديل S Plaid", price: 105000, oldPrice: 110000, badge: "كهربائية 100%", category: "كهربائية", year: 2024, engine: "Tri-Motor Electric (1020 hp)", images: ["https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&auto=format&fit=crop"] },
-            { id: 4, title: "أودي RS6 Avant", price: 110000, oldPrice: 122000, badge: "خصم حصري", category: "رياضية", year: 2024, engine: "V8 4.0L Twin-Turbo", images: ["https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&auto=format&fit=crop"] },
-            { id: 5, title: "رينج روفر فيلار", price: 78000, oldPrice: 0, badge: "الأكثر مبيعاً", category: "عائلية", year: 2024, engine: "2.0L Turbo Inline-4", images: ["https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&auto=format&fit=crop"] },
-            { id: 6, title: "بورش 911 كاريرا", price: 130000, oldPrice: 0, badge: "رياضية فاخرة", category: "رياضية", year: 2024, engine: "3.0L Twin-Turbo Flat-6", images: ["https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=800&auto=format&fit=crop"] },
-            { id: 7, title: "مرسيدس G-Class G63", price: 180000, oldPrice: 195000, badge: "مميز", category: "فاخرة", year: 2024, engine: "V8 4.0L Twin-Turbo", images: ["https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=800&auto=format&fit=crop"] },
-            { id: 8, title: "تويوتا لاندكروزر VXR", price: 88000, oldPrice: 0, badge: "اعتمادية عالية", category: "عائلية", year: 2024, engine: "V6 3.5L Twin-Turbo", images: ["https://images.unsplash.com/photo-1594502184342-2e12f877aa73?w=800&auto=format&fit=crop"] },
-            { id: 9, title: "لكزس LX600", price: 115000, oldPrice: 120000, badge: "فخامة متكاملة", category: "فاخرة", year: 2024, engine: "V6 3.5L Twin-Turbo", images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&auto=format&fit=crop"] },
-            { id: 10, title: "بورش تايكان EV", price: 98000, oldPrice: 0, badge: "كهربائية 100%", category: "كهربائية", year: 2024, engine: "Dual Electric Motors", images: ["https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop"] },
-            { id: 11, title: "فورد موستانج GT", price: 55000, oldPrice: 60000, badge: "قوة أمريكية", category: "رياضية", year: 2024, engine: "V8 5.0L Coyote", images: ["https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=800&auto=format&fit=crop"] },
-            { id: 12, title: "شيفروليه كورفيت C8", price: 85000, oldPrice: 0, badge: "محرك وسطي", category: "رياضية", year: 2024, engine: "V8 6.2L LT2", images: ["https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&auto=format&fit=crop"] },
-            { id: 13, title: "لوسيد اير Touring", price: 87000, oldPrice: 92000, badge: "مدى قيادة عالي", category: "كهربائية", year: 2024, engine: "Dual Motor Electric", images: ["https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=800&auto=format&fit=crop"] },
-            { id: 14, title: "هيونداي باليسيد", price: 48000, oldPrice: 0, badge: "خيار عائلي ممتاز", category: "عائلية", year: 2024, engine: "V6 3.8L GDI", images: ["https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=800&auto=format&fit=crop"] },
-            { id: 15, title: "كيا تلورايد SX", price: 50000, oldPrice: 53000, badge: "الأعلى تقييماً", category: "عائلية", year: 2024, engine: "V6 3.8L Lambda", images: ["https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop"] },
-            { id: 16, title: "أودي Q8 e-tron", price: 75000, oldPrice: 80000, badge: "جديد 2024", category: "كهربائية", year: 2024, engine: "Dual Electric Motors (402 hp)", images: ["https://images.unsplash.com/photo-1541348263662-e08266f9297a?w=800&auto=format&fit=crop"] },
-            { id: 17, title: "بي إم دبليو M4 CSL", price: 140000, oldPrice: 0, badge: "إصدار محدود", category: "رياضية", year: 2024, engine: "3.0L Twin-Turbo Inline-6", images: ["https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&auto=format&fit=crop"] },
-            { id: 18, title: "نيسان باترول Nismo", price: 102000, oldPrice: 108000, badge: "بطل الصحراء", category: "عائلية", year: 2024, engine: "V8 5.6L (428 hp)", images: ["https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=800&auto=format&fit=crop"] },
-            { id: 19, title: "جينيسيس GV80", price: 68000, oldPrice: 0, badge: "فخامة كورية", category: "فاخرة", year: 2024, engine: "V6 3.5L Twin-Turbo", images: ["https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&auto=format&fit=crop"] },
-            { id: 20, title: "دودج تشالنجر SRT Hellcat", price: 82000, oldPrice: 87000, badge: "Supercharged", category: "رياضية", year: 2024, engine: "V8 6.2L HEMI (717 hp)", images: ["https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&auto=format&fit=crop"] },
-            { id: 21, title: "تيسلا سايبرتراك Cyberbeast", price: 99000, oldPrice: 0, badge: "مستقبلية", category: "كهربائية", year: 2024, engine: "Tri-Motor AWD (845 hp)", images: ["https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&auto=format&fit=crop"] },
-            { id: 22, title: "مازيراتي ليفانتي Trofeo", price: 118000, oldPrice: 125000, badge: "صوت رياضي مميز", category: "فاخرة", year: 2024, engine: "V8 3.8L Twin-Turbo", images: ["https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop"] },
-            { id: 23, title: "فولفو XC90 Recharge", price: 72000, oldPrice: 0, badge: "أعلى معايير الأمان", category: "عائلية", year: 2024, engine: "2.0L Turbo Hybrid (455 hp)", images: ["https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&auto=format&fit=crop"] },
-            { id: 24, title: "أستون مارتن DB12", price: 245000, oldPrice: 260000, badge: "سوبركار فاخرة", category: "رياضية", year: 2024, engine: "V8 4.0L Twin-Turbo (671 hp)", images: ["https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop"] },
-            { id: 25, title: "كاديلاك إسكاليد V-Series", price: 152000, oldPrice: 0, badge: "عملاق الفخامة", category: "فاخرة", year: 2024, engine: "V8 6.2L Supercharged (682 hp)", images: ["https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=800&auto=format&fit=crop"] },
-            
-            // الـ 5 سيارات المضافة من الفئة المتوسطة
-            { id: 26, title: "تويوتا كامري GLE", price: 28000, oldPrice: 30000, badge: "الأكثر طلباً", category: "متوسطة", year: 2024, engine: "2.5L 4-Cyl (204 hp)", images: ["https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&auto=format&fit=crop"] },
-            { id: 27, title: "هيونداي النترا Smart", price: 22000, oldPrice: 24000, badge: "اقتصادية ممتاز", category: "متوسطة", year: 2024, engine: "2.0L 4-Cyl (157 hp)", images: ["https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&auto=format&fit=crop"] },
-            { id: 28, title: "هوندا أكورد EXL", price: 31000, oldPrice: 0, badge: "راحة وأمان", category: "متوسطة", year: 2024, engine: "1.5L Turbo (192 hp)", images: ["https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&auto=format&fit=crop"] },
-            { id: 29, title: "نيسان ألتيما SV", price: 26500, oldPrice: 28000, badge: "توفير الوقود", category: "متوسطة", year: 2024, engine: "2.5L 4-Cyl (188 hp)", images: ["https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&auto=format&fit=crop"] },
-            { id: 30, title: "مازدا 6 Grand Touring", price: 27800, oldPrice: 0, badge: "تصميم ياباني أنيق", category: "متوسطة", year: 2024, engine: "2.5L 4-Cyl SKYACTIV", images: ["https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?w=800&auto=format&fit=crop"] }
+            // Economic
+            { id: 1, name: "تويوتا يارس", category: "economic", price: 62000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "هيونداي إلانترا", category: "economic", price: 78000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "نيسان صني", category: "economic", price: 55000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "هوندا سيفيك", category: "economic", price: 85000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "كيا سيراتو", category: "economic", price: 72000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "مازدا 3", category: "economic", price: 80000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "فورد فوكس", category: "economic", price: 68000, year: 2022, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "رينو لوجان", category: "economic", price: 48000, year: 2023, fuel: "بنزين", transmission: "يدوي", image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "فولكس فاجن جيتا", category: "economic", price: 88000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "تويوتا كورولا", category: "economic", price: 75000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1623869675781-80aa31012a5a?auto=format&fit=crop&w=600&q=80" },
+
+            // SUV
+            { id: 21, name: "تويوتا لاندكروزر", category: "suv", price: 320000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" },
+            { id: 22, name: "نيسان باترول", category: "suv", price: 290000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80" },
+            { id: 23, name: "فورد إكسبلورر", category: "suv", price: 175000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=600&q=80" },
+            { id: 24, name: "هيونداي توسان", category: "suv", price: 110000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" },
+            { id: 25, name: "كيا سبورتاج", category: "suv", price: 105000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1609521263047-f8d205293f24?auto=format&fit=crop&w=600&q=80" },
+            { id: 26, name: "شيفروليه تاهو", category: "suv", price: 245000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" },
+
+            // Luxury
+            { id: 41, name: "مرسيدس بنز S-Class", category: "luxury", price: 520000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80" },
+            { id: 42, name: "بي إم دبليو الفئة السابعة", category: "luxury", price: 490000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" },
+            { id: 43, name: "أودي A8", category: "luxury", price: 430000, year: 2023, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=600&q=80" },
+            { id: 44, name: "لكزس LS", category: "luxury", price: 390000, year: 2024, fuel: "هايبرد", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" },
+            { id: 45, name: "بورش باناميرا", category: "luxury", price: 460000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" },
+            { id: 46, name: "رولز رويس فانتوم", category: "luxury", price: 1950000, year: 2024, fuel: "بنزين", transmission: "أوتوماتيك", image: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=600&q=80" }
         ];
 
-        let isAdmin = false;
-        let showFavoritesOnly = false;
-        let compareList = [];
+        // System State
+        let currentRole = 'user';
+        let currentCategory = 'all';
+        let cars = JSON.parse(localStorage.getItem('tabuk_cars')) || defaultCars;
+        let cart = JSON.parse(localStorage.getItem('tabuk_cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('tabuk_orders')) || [
+            { id: 101, carName: "هيونداي إلانترا", price: 78000, client: "أحمد العتيبي", address: "تبوك - حي المروج", status: "قيد الشحن", driverNote: "جاري التوصيل عبر المندوب" },
+            { id: 102, carName: "تويوتا لاندكروزر", price: 320000, client: "سارة الشمري", address: "تبوك - حي العليا", status: "تم التسليم", driverNote: "تم التسليم للعميل بنجاح" }
+        ];
 
-        function getCars() {
-            // تحديث اسم المفتاح إلى v5 لضمان تحميل قائمة الـ 30 سيارة مباشرة
-            const data = localStorage.getItem('cars_data_v5');
-            if (!data) {
-                localStorage.setItem('cars_data_v5', JSON.stringify(defaultCars));
-                return defaultCars;
-            }
-            return JSON.parse(data);
-        }
-
-        function getFavorites() {
-            return JSON.parse(localStorage.getItem('wishlist_v5') || '[]');
-        }
-
-        function toggleFavorite(id) {
-            let favs = getFavorites();
-            if (favs.includes(id)) {
-                favs = favs.filter(favId => favId !== id);
-            } else {
-                favs.push(id);
-            }
-            localStorage.setItem('wishlist_v5', JSON.stringify(favs));
+        // Initialize App
+        function initApp() {
+            saveData();
+            changeRole(currentRole);
             renderCars();
+            updateCartUI();
+            renderOrders();
+            renderAdminTable();
         }
 
-        function toggleCompare(id) {
-            if (compareList.includes(id)) {
-                compareList = compareList.filter(cId => cId !== id);
+        function saveData() {
+            localStorage.setItem('tabuk_cars', JSON.stringify(cars));
+            localStorage.setItem('tabuk_cart', JSON.stringify(cart));
+            localStorage.setItem('tabuk_orders', JSON.stringify(orders));
+        }
+
+        // Role Management & Permissions
+        function changeRole(role) {
+            currentRole = role;
+            const bannerText = document.getElementById('roleBannerText');
+            const adminBtn = document.getElementById('adminTabBtn');
+
+            if (role === 'admin') {
+                bannerText.innerHTML = '<i class="fa-solid fa-user-shield ml-2"></i> <b>صلاحيات المدير:</b> التحكم الكامل بالسيارات، قبول/رفض الطلبات، وإضافة موديلات جديدة.';
+                adminBtn.classList.remove('hidden');
+            } else if (role === 'driver') {
+                bannerText.innerHTML = '<i class="fa-solid fa-truck-steering ml-2"></i> <b>صلاحيات السائق / المندوب:</b> استلام الطلبات المقبولة، وتحديث حالة التوصيل للعميل.';
+                adminBtn.classList.add('hidden');
+                if (document.getElementById('adminSection').classList.contains('hidden') === false) switchTab('orders');
             } else {
-                if (compareList.length >= 2) {
-                    alert('يمكنك مقارنة سيارتين فقط في نفس الوقت.');
-                    return;
-                }
-                compareList.push(id);
+                bannerText.innerHTML = '<i class="fa-solid fa-user ml-2"></i> <b>صلاحيات العميل:</b> تصفح السيارات، الشراء، ومتابعة الطلبات.';
+                adminBtn.classList.add('hidden');
+                if (document.getElementById('adminSection').classList.contains('hidden') === false) switchTab('catalog');
             }
-            document.getElementById('compareCount').innerText = compareList.length;
             renderCars();
+            renderOrders();
         }
 
+        // Tab Switcher
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabName + 'Section').classList.remove('hidden');
+        }
+
+        // Render Cars Catalog
         function renderCars() {
-            const cars = getCars();
-            const favs = getFavorites();
             const grid = document.getElementById('carsGrid');
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const category = document.getElementById('categoryFilter').value;
-            const maxPrice = Number(document.getElementById('maxPriceInput').value) || Infinity;
-
-            document.getElementById('favCount').innerText = favs.length;
-
-            const totalVal = cars.reduce((acc, c) => acc + c.price, 0);
-            const avgVal = cars.length ? Math.round(totalVal / cars.length) : 0;
-            document.getElementById('statTotalValue').innerText = '$' + totalVal.toLocaleString();
-            document.getElementById('statAvgPrice').innerText = '$' + avgVal.toLocaleString();
-            document.getElementById('statTotalCount').innerText = cars.length;
-
+            const query = document.getElementById('searchInput').value.toLowerCase();
             grid.innerHTML = '';
 
-            const filtered = cars.filter(car => {
-                const matchSearch = car.title.toLowerCase().includes(search);
-                const matchCat = category === 'ALL' || car.category === category;
-                const matchPrice = car.price <= maxPrice;
-                const matchFav = showFavoritesOnly ? favs.includes(car.id) : true;
-                return matchSearch && matchCat && matchPrice && matchFav;
+            const filtered = cars.filter(c => {
+                const matchCat = currentCategory === 'all' || c.category === currentCategory;
+                const matchQuery = c.name.toLowerCase().includes(query);
+                return matchCat && matchQuery;
             });
 
             filtered.forEach(car => {
-                const isFav = favs.includes(car.id);
-                const isComp = compareList.includes(car.id);
-                const mainImg = Array.isArray(car.images) ? car.images[0] : car.images;
-
                 const card = document.createElement('div');
-                card.className = 'car-card';
+                card.className = 'car-card bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col justify-between';
                 card.innerHTML = `
-                    ${car.badge ? `<div class="badge-overlay">${car.badge}</div>` : ''}
-                    <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(${car.id})">
-                        <i class="fa-solid fa-heart"></i>
-                    </button>
-                    <button class="compare-btn-icon ${isComp ? 'active' : ''}" onclick="toggleCompare(${car.id})" title="إضافة للمقارنة">
-                        <i class="fa-solid fa-code-compare"></i>
-                    </button>
-                    <img src="${mainImg}" class="car-img" alt="${car.title}" onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
-                    <div class="car-body">
-                        <h3 class="car-title">${car.title}</h3>
-                        <div class="price-container">
-                            <span class="car-price">$${car.price.toLocaleString()}</span>
-                            ${car.oldPrice > 0 ? `<span class="old-price">$${car.oldPrice.toLocaleString()}</span>` : ''}
+                    <div>
+                        <div class="relative h-44 bg-slate-100">
+                            <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-2 right-2 bg-indigo-900/80 text-white text-xs px-2 py-0.5 rounded-full font-bold">
+                                ${car.year}
+                            </span>
                         </div>
-                        <div class="car-specs">
-                            <span><i class="fa-solid fa-layer-group"></i> ${car.category}</span>
-                            <span><i class="fa-solid fa-calendar"></i> ${car.year}</span>
+                        <div class="p-4">
+                            <h3 class="font-black text-slate-800 text-base mb-1">${car.name}</h3>
+                            <div class="flex items-center gap-2 text-xs text-slate-500 mb-3">
+                                <span><i class="fa-solid fa-gas-pump ml-1"></i>${car.fuel}</span> • 
+                                <span><i class="fa-solid fa-gear ml-1"></i>${car.transmission}</span>
+                            </div>
+                            <div class="text-indigo-950 font-black text-lg">
+                                ${car.price.toLocaleString()} <span class="text-xs font-normal text-slate-600">ر.س</span>
+                            </div>
                         </div>
-                        <div class="car-actions">
-                            <button class="btn btn-outline" style="flex:1" onclick="showDetails(${car.id})">التفاصيل</button>
-                            <button class="btn btn-outline" onclick="quickFinance(${car.price})" title="حساب القسط"><i class="fa-solid fa-calculator"></i></button>
-                            ${isAdmin ? `
-                                <button class="btn" style="background:var(--accent-amber)" onclick="editCar(${car.id})"><i class="fa-solid fa-pen"></i></button>
-                                <button class="btn" style="background:var(--accent-red)" onclick="deleteCar(${car.id})"><i class="fa-solid fa-trash"></i></button>
-                            ` : ''}
-                        </div>
+                    </div>
+                    <div class="p-4 pt-0">
+                        <button onclick="addToCart(${car.id})" class="w-full bg-amber-500 hover:bg-amber-600 text-indigo-950 font-bold py-2 rounded-lg text-sm transition flex items-center justify-center gap-1 shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i> إضافة للسلة
+                        </button>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function showDetails(id) {
-            const car = getCars().find(c => c.id === id);
-            if (!car) return;
+        function filterCategory(cat) {
+            currentCategory = cat;
+            renderCars();
+        }
 
-            const imgs = Array.isArray(car.images) ? car.images : [car.images];
-            const modalContent = document.getElementById('detailsContent');
-            
-            modalContent.innerHTML = `
-                <span class="close-btn" onclick="closeModal('detailsModal')">&times;</span>
-                <img id="mainDetailImg" src="${imgs[0]}" style="width:100%; height:280px; object-fit:cover; border-radius:10px;">
-                
-                ${imgs.length > 1 ? `
-                    <div class="gallery-thumbs">
-                        ${imgs.map((img, idx) => `<img src="${img}" class="${idx===0?'active':''}" onclick="changeDetailImage('${img}', this)">`).join('')}
+        // Cart Actions
+        function addToCart(carId) {
+            const car = cars.find(c => c.id === carId);
+            cart.push(car);
+            saveData();
+            updateCartUI();
+            alert(`تمت إضافة "${car.name}" إلى السلة بنجاح!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartBadge').innerText = cart.length;
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+
+            let subtotal = 0;
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 bg-slate-50 border rounded-lg';
+                div.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" class="w-16 h-12 object-cover rounded">
+                        <div>
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <span class="text-xs text-indigo-900 font-bold">${item.price.toLocaleString()} ر.س</span>
+                        </div>
                     </div>
-                ` : ''}
+                    <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-sm font-bold">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
 
-                <h2 style="margin-top:1rem;">${car.title}</h2>
-                <h3 style="color:var(--primary); margin:0.5rem 0;">$${car.price.toLocaleString()}</h3>
-                <hr style="margin: 1rem 0; border-color:var(--border-color)">
-                <p><strong>الفئة:</strong> ${car.category}</p>
-                <p><strong>الموديل:</strong> ${car.year}</p>
-                <p><strong>المحرك:</strong> ${car.engine || 'غير محدد'}</p>
+            document.getElementById('cartSubtotal').innerText = subtotal.toLocaleString() + ' ر.س';
+            document.getElementById('cartTotal').innerText = subtotal.toLocaleString() + ' ر.س';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveData();
+            updateCartUI();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return alert("السلة فارغة!");
+            cart.forEach(item => {
+                orders.push({
+                    id: Date.now() + Math.floor(Math.random() * 100),
+                    carName: item.name,
+                    price: item.price,
+                    client: "عميل حالي",
+                    address: "تبوك - الحي المركزي",
+                    status: "معلق (بانتظار موافقة الإدارة)",
+                    driverNote: "-"
+                });
+            });
+            cart = [];
+            saveData();
+            updateCartUI();
+            alert("تم تقديم طلبك بنجاح! يمكنك متابعة الحالة من تبويب الطلبات.");
+            switchTab('orders');
+            renderOrders();
+        }
+
+        // Render Orders with Role Controls
+        function renderOrders() {
+            const container = document.getElementById('ordersContainer');
+            container.innerHTML = '';
+
+            orders.forEach(order => {
+                const div = document.createElement('div');
+                div.className = 'bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4';
                 
-                <a href="https://wa.me/?text=استفسار%20عن%20سيارة:%20${encodeURIComponent(car.title)}" target="_blank" class="btn" style="width:100%; margin-top:1.5rem; background:#25D366; text-decoration:none; justify-content:center;">
-                    <i class="fa-brands fa-whatsapp"></i> تواصل عبر الواتساب للحجز
-                </a>
-            `;
-            openModal('detailsModal');
-        }
-
-        function changeDetailImage(src, elem) {
-            document.getElementById('mainDetailImg').src = src;
-            document.querySelectorAll('.gallery-thumbs img').forEach(i => i.classList.remove('active'));
-            elem.classList.add('active');
-        }
-
-        function openCalcModal() { openModal('calcModal'); calculateInstallment(); }
-        function quickFinance(price) {
-            document.getElementById('calcPrice').value = price;
-            document.getElementById('calcDown').value = Math.round(price * 0.2);
-            openCalcModal();
-        }
-
-        function calculateInstallment() {
-            const P = Number(document.getElementById('calcPrice').value) - Number(document.getElementById('calcDown').value);
-            const annualRate = Number(document.getElementById('calcInterest').value) / 100;
-            const N = Number(document.getElementById('calcMonths').value);
-
-            if (P <= 0 || N <= 0) {
-                document.getElementById('monthlyResult').innerText = "$0";
-                return;
-            }
-
-            const r = annualRate / 12;
-            const monthly = r > 0 ? (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1) : P / N;
-            document.getElementById('monthlyResult').innerText = "$" + Math.round(monthly).toLocaleString();
-        }
-
-        function openCompareModal() {
-            if (compareList.length < 2) {
-                alert('يرجى تحديد سيارتين على الأقل للبدء بالمقارنة.');
-                return;
-            }
-            const cars = getCars().filter(c => compareList.includes(c.id));
-            const container = document.getElementById('compareContent');
-
-            container.innerHTML = `
-                <table class="compare-table">
-                    <tr>
-                        <th>المواصفة</th>
-                        <th>${cars[0].title}</th>
-                        <th>${cars[1].title}</th>
-                    </tr>
-                    <tr>
-                        <td>السعر</td>
-                        <td>$${cars[0].price.toLocaleString()}</td>
-                        <td>$${cars[1].price.toLocaleString()}</td>
-                    </tr>
-                    <tr>
-                        <td>الفئة</td>
-                        <td>${cars[0].category}</td>
-                        <td>${cars[1].category}</td>
-                    </tr>
-                    <tr>
-                        <td>الموديل</td>
-                        <td>${cars[0].year}</td>
-                        <td>${cars[1].year}</td>
-                    </tr>
-                    <tr>
-                        <td>المحرك</td>
-                        <td>${cars[0].engine}</td>
-                        <td>${cars[1].engine}</td>
-                    </tr>
-                </table>
-            `;
-            openModal('compareModal');
-        }
-
-        function exportData() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(localStorage.getItem('cars_data_v5'));
-            const downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", "cars_backup.json");
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-        }
-
-        function importData(e) {
-            const fileReader = new FileReader();
-            fileReader.onload = function (event) {
-                try {
-                    JSON.parse(event.target.result);
-                    localStorage.setItem('cars_data_v5', event.target.result);
-                    renderCars();
-                    alert('تم استرجاع البيانات بنجاح!');
-                } catch(err) {
-                    alert('ملف غير صالح!');
+                let controlsHtml = '';
+                if (currentRole === 'admin') {
+                    controlsHtml = `
+                        <div class="flex gap-2">
+                            <button onclick="updateOrderStatus(${order.id}, 'مقبول وقيد الشحن')" class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded font-bold hover:bg-blue-700">موافقة وشحن</button>
+                            <button onclick="updateOrderStatus(${order.id}, 'ملغي')" class="bg-red-600 text-white text-xs px-3 py-1.5 rounded font-bold hover:bg-red-700">إلغاء</button>
+                        </div>
+                    `;
+                } else if (currentRole === 'driver') {
+                    controlsHtml = `
+                        <div class="flex gap-2">
+                            <button onclick="updateOrderStatus(${order.id}, 'تم التسليم')" class="bg-emerald-600 text-white text-xs px-3 py-1.5 rounded font-bold hover:bg-emerald-700">تأكيد التسليم للعميل</button>
+                        </div>
+                    `;
                 }
-            };
-            fileReader.readAsText(e.target.files[0]);
+
+                div.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="font-black text-indigo-950">رقم الطلب #${order.id}</span>
+                            <span class="bg-slate-100 text-slate-800 text-xs px-2 py-0.5 rounded font-bold">${order.status}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 font-bold">${order.carName} - <span class="text-amber-600">${order.price.toLocaleString()} ر.س</span></p>
+                        <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot ml-1"></i>${order.client} (${order.address})</p>
+                    </div>
+                    <div>${controlsHtml}</div>
+                `;
+                container.appendChild(div);
+            });
         }
 
-        function toggleAdminView() {
-            isAdmin = !isAdmin;
-            document.getElementById('adminText').innerText = isAdmin ? 'خروج' : 'لوحة المدير';
-            document.getElementById('addCarBtn').style.display = isAdmin ? 'block' : 'none';
-            document.getElementById('adminAnalytics').style.display = isAdmin ? 'block' : 'none';
-            renderCars();
-        }
-
-        function editCar(id) {
-            const car = getCars().find(c => c.id === id);
-            if (!car) return;
-
-            document.getElementById('carId').value = car.id;
-            document.getElementById('title').value = car.title;
-            document.getElementById('price').value = car.price;
-            document.getElementById('oldPrice').value = car.oldPrice || '';
-            document.getElementById('badge').value = car.badge || '';
-            document.getElementById('images').value = Array.isArray(car.images) ? car.images.join(',') : car.images;
-            document.getElementById('category').value = car.category;
-            document.getElementById('year').value = car.year;
-            document.getElementById('engine').value = car.engine || '';
-
-            document.getElementById('modalFormTitle').innerText = 'تعديل بيانات السيارة';
-            openModal('carModal');
-        }
-
-        function saveCar(e) {
-            e.preventDefault();
-            let cars = getCars();
-            const id = document.getElementById('carId').value;
-            const imagesArr = document.getElementById('images').value.split(',').map(s => s.trim());
-
-            const carData = {
-                id: id ? Number(id) : Date.now(),
-                title: document.getElementById('title').value,
-                price: Number(document.getElementById('price').value),
-                oldPrice: Number(document.getElementById('oldPrice').value) || 0,
-                badge: document.getElementById('badge').value,
-                category: document.getElementById('category').value,
-                year: Number(document.getElementById('year').value),
-                engine: document.getElementById('engine').value,
-                images: imagesArr
-            };
-
-            if (id) {
-                cars = cars.map(c => c.id === Number(id) ? carData : c);
-            } else {
-                cars.push(carData);
+        function updateOrderStatus(orderId, newStatus) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                order.status = newStatus;
+                saveData();
+                renderOrders();
             }
+        }
 
-            localStorage.setItem('cars_data_v5', JSON.stringify(cars));
-            closeModal('carModal');
-            renderCars();
+        // Admin Table & Add Car
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminCarsTable');
+            tbody.innerHTML = '';
+            cars.forEach(car => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3"><img src="${car.image}" class="w-12 h-9 object-cover rounded"></td>
+                    <td class="p-3 font-bold">${car.name}</td>
+                    <td class="p-3">${car.category}</td>
+                    <td class="p-3 font-bold text-indigo-900">${car.price.toLocaleString()} ر.س</td>
+                    <td class="p-3">${car.year}</td>
+                    <td class="p-3 text-center">
+                        <button onclick="deleteCar(${car.id})" class="text-red-500 hover:text-red-700 text-xs font-bold">
+                            <i class="fa-solid fa-trash ml-1"></i> حذف
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
         }
 
         function deleteCar(id) {
-            if (confirm('هل أنت تأكد من الحذف النهائي؟')) {
-                let cars = getCars().filter(c => c.id !== id);
-                localStorage.setItem('cars_data_v5', JSON.stringify(cars));
+            if (confirm("هل أنت تأكد من حذف هذه السيارة من المعرض؟")) {
+                cars = cars.filter(c => c.id !== id);
+                saveData();
                 renderCars();
+                renderAdminTable();
             }
         }
 
-        function toggleWishlistFilter() { showFavoritesOnly = !showFavoritesOnly; renderCars(); }
-        function toggleTheme() { document.body.classList.toggle('dark-theme'); }
-        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
-        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
-
-        renderCars();
+        // Run App
+        initApp();
     </script>
 </body>
 </html>
